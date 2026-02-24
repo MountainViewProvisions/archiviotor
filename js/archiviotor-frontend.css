@@ -1,0 +1,62 @@
+/* ArchivioTOR – Signature Badge (front-end) */
+.archiviotor-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 2em 0 0;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-left: 4px solid #2ecc71;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #333;
+}
+.archiviotor-badge .at-icon  { font-size: 1.3em; }
+.archiviotor-badge .at-label { font-weight: 700; color: #155724; }
+.archiviotor-badge .at-eph-badge {
+  background: #fff3cd; color: #856404; border-radius: 3px;
+  padding: 1px 6px; font-size: 0.8em; font-style: italic;
+}
+.archiviotor-badge .at-key {
+  font-family: 'Courier New', monospace; font-size: 0.8em;
+  background: #e9ecef; padding: 2px 6px; border-radius: 3px;
+  word-break: break-all; cursor: help;
+}
+.archiviotor-badge .at-verify-btn {
+  padding: 4px 12px; font-size: 0.85em; cursor: pointer;
+  border: 1px solid #2ecc71; border-radius: 3px; background: #fff;
+  color: #155724; transition: background .2s;
+}
+.archiviotor-badge .at-verify-btn:hover { background: #d4edda; }
+.archiviotor-badge .at-verify-btn:disabled { opacity: 0.6; cursor: wait; }
+.archiviotor-badge .at-status { font-weight: 600; }
+.archiviotor-badge .at-status.at-ok      { color: #155724; }
+.archiviotor-badge .at-status.at-fail    { color: #721c24; }
+.archiviotor-badge .at-status.at-pending { color: #555;    }
+
+/* ── v1.2.0 additions ─────────────────────────────────────────────────────── */
+.archiviotor-badge .at-stale-badge {
+	display: inline-block;
+	padding: .1rem .45rem;
+	border-radius: 3px;
+	background: #fff3cd;
+	border: 1px solid #ffc107;
+	color: #856404;
+	font-size: .75rem;
+	font-weight: 600;
+	margin-left: .4rem;
+}
+
+.archiviotor-badge .at-key-label {
+	display: inline-block;
+	padding: .1rem .4rem;
+	border-radius: 3px;
+	background: #d1ecf1;
+	border: 1px solid #bee5eb;
+	color: #0c5460;
+	font-size: .75rem;
+	margin-left: .35rem;
+}

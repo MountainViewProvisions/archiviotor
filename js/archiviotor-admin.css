@@ -1,0 +1,702 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   ArchivioTOR Admin Styles — v1.2.0
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+.at-wrap          { max-width: 1200px; }
+.at-lead          { font-size: 1.05em; color: #3c4043; margin-bottom: 1.5em; line-height: 1.6; }
+.at-help-text     { font-size: .82em; color: #777; margin: .4em 0 0; line-height: 1.5; }
+
+/* ── Dashboard cards ─────────────────────────────────────────────────────── */
+.at-cards         { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 2em; }
+.at-card          { background: #fff; border: 1px solid #c3c4c7; border-radius: 6px;
+                    padding: 20px 22px; min-width: 240px; max-width: 320px; }
+.at-card h2       { margin-top: 0; font-size: 1rem; }
+.at-card p        { color: #555; font-size: .9em; line-height: 1.5; }
+
+/* ── Generic panel ───────────────────────────────────────────────────────── */
+.at-panel         { background: #fff; border: 1px solid #c3c4c7; border-radius: 6px;
+                    padding: 20px 22px; margin-bottom: 18px; }
+.at-panel h2      { margin-top: 0; font-size: .95rem; font-weight: 600;
+                    text-transform: uppercase; letter-spacing: .6px; color: #50575e;
+                    margin-bottom: 14px; }
+
+/* ── Status table (dashboard) ────────────────────────────────────────────── */
+.at-status-table                    { margin-top: 12px; }
+.at-status-table td                 { padding: 8px 12px; }
+.at-status-table tr:nth-child(odd) td { background: #f9f9f9; }
+
+/* ── Shared colour helpers ───────────────────────────────────────────────── */
+.at-ok   { color: #2e7d32; font-weight: 600; }
+.at-warn { color: #e65100; font-weight: 600; }
+.at-fail { color: #c62828; font-weight: 600; }
+.at-none { color: #999; }
+
+/* ── Mono text ───────────────────────────────────────────────────────────── */
+.at-mono  { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+             word-break: break-all; }
+.at-small { font-size: .82em; }
+.at-tiny  { font-size: .75em; }
+code.at-mono { background: #f0f0f1; padding: 2px 5px; border-radius: 3px;
+               display: inline-block; max-width: 100%; }
+
+/* ── Key actions row ─────────────────────────────────────────────────────── */
+.at-key-actions   { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+.button.at-danger { border-color: #d63638 !important; color: #d63638 !important; }
+.button.at-danger:hover { background: #d63638 !important; color: #fff !important; }
+.at-keygen-link   { border-color: #2271b1 !important; }
+
+/* ── Sign page: key strip ────────────────────────────────────────────────── */
+.at-key-strip     { border-left: 4px solid #2271b1; }
+.at-key-status    { font-weight: 600; min-height: 1.4em; margin: 6px 0 4px; font-size: .9em; }
+.at-key-summary   { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.at-label-sm      { font-size: .78em; color: #777; font-weight: 600; margin-right: 4px; }
+.at-eph-tag       { background: #fff3cd; color: #856404; border-radius: 3px;
+                    padding: 1px 5px; font-size: .78em; }
+
+/* ── Post table ──────────────────────────────────────────────────────────── */
+.at-post-table             { margin-top: 8px; }
+.at-post-table th          { background: #f0f0f1; padding: 8px 10px; }
+.at-post-table td          { padding: 9px 10px; vertical-align: middle; }
+.at-post-table .at-action-cell { white-space: nowrap; }
+
+/* ── Bulk action bar ─────────────────────────────────────────────────────── */
+.at-bulk-actions  { margin-top: 12px; display: flex; align-items: center;
+                    gap: 14px; flex-wrap: wrap; padding-top: 10px; border-top: 1px solid #f0f0f0; }
+.at-eph-label     { display: flex; align-items: center; gap: 5px; font-size: .9em; }
+#at-bulk-status   { font-weight: 600; font-size: .9em; }
+
+/* ── Verify page ─────────────────────────────────────────────────────────── */
+.at-verify-result, .at-verify-result-server {
+    font-weight: 600; margin-left: 8px; font-size: .88em;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   KEY GENERATOR PAGE
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Step tracker */
+.at-steps         { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.at-step          { flex: 1; min-width: 180px; display: flex; align-items: center;
+                    gap: 10px; padding: 10px 14px;
+                    background: #f6f7f7; border: 1px solid #c3c4c7; border-radius: 6px;
+                    font-size: .875em; color: #777; transition: all .2s; }
+.at-step-num      { width: 26px; height: 26px; border-radius: 50%; background: #c3c4c7;
+                    display: flex; align-items: center; justify-content: center;
+                    font-weight: 700; font-size: .78em; color: #fff; flex-shrink: 0; }
+.at-step-done     { background: #f0f9f0; border-color: #68d576; color: #2e7d32; }
+.at-step-done .at-step-num { background: #2e7d32; }
+
+/* Status bar */
+.at-kg-status     { padding: 11px 16px; border-radius: 6px; font-size: .9em;
+                    font-weight: 600; margin-bottom: 16px;
+                    border: 1px solid transparent; transition: all .2s; }
+.at-kg-info       { background: #e8f4fc; border-color: #72aee6; color: #135e96; }
+.at-kg-ok         { background: #edfaef; border-color: #68d576; color: #1e5631; }
+.at-kg-warn       { background: #fcf9e8; border-color: #dba617; color: #7a4f00; }
+.at-kg-error      { background: #fdf0f0; border-color: #e05d5d; color: #8b0000; }
+
+/* Key display fields */
+.at-keydisplay-panel { border-left: 4px solid #2e7d32; }
+.at-field-group   { margin-bottom: 14px; }
+.at-field-header  { display: flex; align-items: flex-start;
+                    justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+.at-field-label   { font-size: .82em; font-weight: 700; color: #3c4043;
+                    text-transform: uppercase; letter-spacing: .4px; display: block; }
+.at-field-sub     { display: block; font-size: .88em; font-weight: 400;
+                    color: #777; text-transform: none; letter-spacing: 0; margin-top: 1px; }
+.at-field-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.at-danger-dot    { color: #d63638; }
+
+/* Hex display boxes */
+.at-hex-field     { width: 100%; background: #f6f7f7; border: 1px solid #dcdcde;
+                    border-radius: 5px; padding: 10px 12px;
+                    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+                    font-size: .8em; word-break: break-all; line-height: 1.7;
+                    min-height: 44px; color: #1e1e1e; }
+.at-hex-private   { background: #fdf5f5; border-color: #f5a3a3; color: #8b0000; letter-spacing: .5px; }
+.at-hex-public    { background: #f0f9f0; border-color: #a3d9a5; }
+.at-hex-fp        { background: #f5f0ff; border-color: #c3a8f5; font-size: .85em; }
+
+/* Copy button */
+.at-copy-btn      { font-size: .78em !important; padding: 3px 9px !important; }
+.at-copy-btn.at-copied { border-color: #2e7d32 !important; color: #2e7d32 !important; }
+
+/* Toggle show/hide btn */
+.at-btn-toggle    { font-size: .78em !important; padding: 3px 9px !important; }
+
+/* Hex import sub-panel */
+.at-sub-panel     { margin-top: 12px; padding: 14px 16px; background: #f6f7f7;
+                    border: 1px solid #dcdcde; border-radius: 6px; }
+.at-field-row     { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+.at-mono-input    { flex: 1; min-width: 240px; font-family: 'SFMono-Regular', Consolas, monospace;
+                    font-size: .82em; padding: 6px 10px; border: 1px solid #c3c4c7;
+                    border-radius: 4px; }
+
+/* Standalone verifier */
+.at-verify-grid   { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+@media (max-width: 900px) { .at-verify-grid { grid-template-columns: 1fr; } }
+.at-mono-ta       { width: 100%; font-family: 'SFMono-Regular', Consolas, monospace;
+                    font-size: .8em; padding: 8px 10px; border: 1px solid #c3c4c7;
+                    border-radius: 4px; resize: vertical; }
+.at-mono-ta:focus { border-color: #2271b1; outline: none; box-shadow: 0 0 0 1px #2271b1; }
+
+/* Verify result box */
+.at-verify-result { padding: 11px 16px; border-radius: 6px; font-weight: 700;
+                    font-size: .95em; margin-top: 10px; }
+.at-vr-ok         { background: #edfaef; border: 1px solid #68d576; color: #1e5631; }
+.at-vr-fail       { background: #fdf0f0; border: 1px solid #e05d5d; color: #8b0000; }
+
+/* Warning box */
+.at-warning-box   { background: #fef8ed; border: 1px solid #dba617; border-left: 4px solid #dba617;
+                    border-radius: 6px; padding: 14px 18px; font-size: .875em;
+                    color: #4a3500; line-height: 1.7; margin-top: 4px; }
+.at-warning-box strong { color: #7a4f00; }
+.at-warning-box code { background: #fef0cc; padding: 1px 4px; border-radius: 3px; }
+
+/* Generate button accent */
+.at-btn-generate  { background: #2271b1 !important; color: #fff !important;
+                    border-color: #135e96 !important; }
+.at-btn-generate:hover:not(:disabled) { background: #135e96 !important; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   RESPONSIVE CARD LAYOUTS — Sign Posts & Verify Posts
+   Mobile-first. Works from 320px up.
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Shared card list wrapper ────────────────────────────────────────────── */
+.at-sign-list,
+.at-verify-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* ══ VERIFY CARDS ══════════════════════════════════════════════════════════ */
+.at-verify-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    padding: 14px 16px;
+    transition: border-color .15s;
+}
+.at-verify-card:hover { border-color: #a0a5aa; }
+
+/* Header row: title left, view-link right */
+.at-vc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+.at-vc-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+}
+.at-vc-title strong { font-size: .95rem; }
+.at-vc-type {
+    font-size: .72rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: .4px; color: #777;
+    background: #f0f0f1; border-radius: 3px; padding: 1px 5px;
+}
+.at-vc-eph {
+    font-size: .72rem; background: #fff3cd; color: #856404;
+    border-radius: 3px; padding: 1px 5px;
+}
+.at-vc-view-link {
+    font-size: .82rem; white-space: nowrap; color: #2271b1;
+    text-decoration: none; flex-shrink: 0;
+    padding: 3px 0;
+}
+.at-vc-view-link:hover { text-decoration: underline; }
+
+/* Public key row */
+.at-vc-key-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background: #f6f7f7;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+.at-vc-key-label {
+    font-size: .72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .4px; color: #50575e; white-space: nowrap;
+}
+.at-vc-key-wrap {
+    display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;
+}
+.at-vc-key-short {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: .8rem;
+    background: transparent;
+    color: #2e7d32;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Never wraps — shows 12…8 truncated form */
+    flex: 1;
+    min-width: 0;
+    cursor: help;
+}
+.at-vc-copy-key {
+    flex-shrink: 0;
+    font-size: .72rem !important;
+    padding: 2px 7px !important;
+}
+
+/* Action row */
+.at-vc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.at-vc-actions .at-verify-result,
+.at-vc-actions .at-verify-result-server {
+    font-size: .875rem;
+    font-weight: 700;
+    margin-left: 0;
+}
+
+/* Result colours */
+.at-verify-result[data-valid="1"],
+.at-verify-result-server[data-valid="1"] { color: #2e7d32; }
+
+/* ══ SIGN CARDS ════════════════════════════════════════════════════════════ */
+
+/* Bulk select bar above the list */
+.at-sign-select-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f6f7f7;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+.at-check-all-label {
+    display: flex; align-items: center; gap: 5px;
+    font-weight: 600; font-size: .875rem; cursor: pointer;
+}
+#at-bulk-status { font-weight: 600; font-size: .875rem; }
+
+.at-sign-card {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-left: 4px solid #c3c4c7;
+    border-radius: 6px;
+    padding: 13px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: border-color .15s;
+}
+.at-sign-card.is-signed {
+    border-left-color: #2e7d32;
+    background: #fafffe;
+}
+.at-sign-card:hover { border-color: #a0a5aa; }
+.at-sign-card.is-signed:hover { border-left-color: #2e7d32; }
+
+.at-sc-left {
+    padding-top: 2px;
+    flex-shrink: 0;
+}
+.at-sc-check { width: 16px; height: 16px; cursor: pointer; }
+
+.at-sc-body { flex: 1; min-width: 0; }
+
+/* Card header: title + meta on same row, wraps on small screens */
+.at-sc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    margin-bottom: 8px;
+}
+.at-sc-title { flex: 1; min-width: 140px; }
+.at-sc-title strong { font-size: .925rem; }
+.at-sc-badges {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 5px; flex-shrink: 0;
+}
+.at-sc-type-badge {
+    font-size: .7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .4px; color: #777;
+    background: #f0f0f1; border-radius: 3px; padding: 1px 5px;
+}
+.at-sc-date {
+    font-size: .78rem; color: #888;
+}
+.at-sc-view {
+    font-size: .78rem; color: #2271b1; text-decoration: none;
+    white-space: nowrap;
+}
+.at-sc-view:hover { text-decoration: underline; }
+
+/* Sig status row — single line, never wraps the key */
+.at-sc-sig-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    min-height: 22px;
+}
+.at-sc-sig-status { font-size: .85rem; }
+.at-sc-pubkey {
+    font-family: 'SFMono-Regular', Consolas, monospace;
+    font-size: .78rem;
+    background: #f0f9f0;
+    color: #2e7d32;
+    border: 1px solid #c3e6c3;
+    border-radius: 3px;
+    padding: 1px 6px;
+    white-space: nowrap;        /* key never wraps */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;           /* constrained width */
+    cursor: help;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* Action buttons row */
+.at-sc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* ── Responsive breakpoints ──────────────────────────────────────────────── */
+
+/* Phones: 480px and below */
+@media (max-width: 480px) {
+    /* Verify cards */
+    .at-vc-header      { flex-direction: column; gap: 6px; }
+    .at-vc-view-link   { align-self: flex-start; }
+    .at-vc-actions     { flex-direction: column; align-items: flex-start; }
+    .at-vc-actions .button { width: 100%; text-align: center; }
+
+    /* Sign cards */
+    .at-sc-header      { flex-direction: column; gap: 4px; }
+    .at-sc-badges      { margin-top: 0; }
+    .at-sc-actions .button { flex: 1; text-align: center; min-width: 80px; }
+
+    /* Select bar stacks */
+    .at-sign-select-bar { flex-direction: column; align-items: flex-start; }
+    #at-sign-selected   { width: 100%; }
+
+    /* Key strip buttons full width */
+    .at-key-actions     { flex-direction: column; }
+    .at-key-actions .button,
+    .at-key-actions a.button { width: 100%; text-align: center; box-sizing: border-box; }
+
+    /* Keygen verifier grid already 1-col, textareas full width */
+    .at-mono-ta { font-size: .75rem; }
+}
+
+/* Tablets: 481–782px */
+@media (min-width: 481px) and (max-width: 782px) {
+    .at-sc-pubkey { max-width: 160px; }
+    .at-vc-actions .button { flex: 1; }
+}
+
+/* WP admin sidebar collapses at 782px, give the wrap more breathing room */
+@media (max-width: 782px) {
+    .at-wrap { padding: 0 4px; }
+    .at-panel { padding: 14px 13px; }
+    .at-steps { gap: 6px; }
+    .at-step  { min-width: 130px; font-size: .8rem; padding: 8px 10px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   VERIFICATION PAGE — Admin Settings (admin/verification-page.php)
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* Shortcode banner */
+.at-vp-shortcode-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    background: #f0f6fc;
+    border: 1px solid #72aee6;
+    border-left: 4px solid #2271b1;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+.at-vp-sc-label {
+    font-size: .78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #135e96;
+    white-space: nowrap;
+}
+.at-vp-sc-code {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: .9rem;
+    background: #fff;
+    border: 1px solid #c3d7f0;
+    border-radius: 4px;
+    padding: 4px 10px;
+    color: #0a3a66;
+    user-select: all;
+}
+.at-vp-sc-hint {
+    font-size: .82rem;
+    color: #135e96;
+    flex: 1;
+}
+
+/* Section panels */
+.at-vp-section       { margin-bottom: 16px; }
+.at-vp-section--key  { border-left: 4px solid #2e7d32; }
+
+/* Individual fields */
+.at-vp-field {
+    margin-bottom: 14px;
+}
+.at-vp-field:last-child { margin-bottom: 0; }
+
+.at-vp-field-label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    color: #3c4043;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    margin-bottom: 5px;
+}
+.at-vp-input {
+    display: block;
+    width: 100%;
+    max-width: 680px;
+    padding: 7px 10px;
+    font-size: .9rem;
+    border: 1px solid #c3c4c7;
+    border-radius: 4px;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color .15s, box-shadow .15s;
+}
+.at-vp-input:focus {
+    border-color: #2271b1;
+    box-shadow: 0 0 0 1px #2271b1;
+    outline: none;
+}
+.at-vp-mono {
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    font-size: .82rem;
+    letter-spacing: .3px;
+}
+.at-vp-textarea {
+    resize: vertical;
+    min-height: 72px;
+    font-size: .875rem;
+    line-height: 1.5;
+}
+.at-vp-field-help {
+    font-size: .78rem;
+    color: #777;
+    margin: 4px 0 0;
+    line-height: 1.4;
+}
+
+/* Live preview wrapper inside admin */
+.at-vp-preview-wrap {
+    border: 1px dashed #c3c4c7;
+    border-radius: 6px;
+    padding: 4px;
+    background: #f6f7f7;
+    min-height: 80px;
+}
+
+/* Admin-side preview card mirrors the front-end card */
+.at-vp-preview-card {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-radius: 6px;
+    padding: 22px 24px;
+    max-width: 680px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 782px) {
+    .at-vp-shortcode-banner { flex-direction: column; align-items: flex-start; }
+    .at-vp-input            { max-width: 100%; }
+    .at-vp-preview-card     { padding: 14px 12px; }
+}
+
+/* ── v1.2.0 additions ─────────────────────────────────────────────────────── */
+
+/* Stale badge — sign & verify pages */
+.at-stale-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: .25rem;
+	padding: .15rem .55rem;
+	border-radius: 3px;
+	background: #fff3cd;
+	border: 1px solid #ffc107;
+	color: #856404;
+	font-size: .78rem;
+	font-weight: 600;
+	margin-left: .5rem;
+}
+
+.at-stale-unknown {
+	display: inline-flex;
+	align-items: center;
+	gap: .25rem;
+	padding: .15rem .45rem;
+	border-radius: 3px;
+	background: #f5f5f5;
+	border: 1px solid #ccc;
+	color: #666;
+	font-size: .75rem;
+	margin-left: .5rem;
+}
+
+.at-sign-card.is-stale {
+	border-left: 3px solid #ffc107;
+}
+
+.at-verify-card.is-stale {
+	border-left: 3px solid #ffc107;
+}
+
+/* Key label tag */
+.at-key-label-tag,
+.at-key-label {
+	display: inline-block;
+	padding: .1rem .45rem;
+	border-radius: 3px;
+	background: #d1ecf1;
+	border: 1px solid #bee5eb;
+	color: #0c5460;
+	font-size: .75rem;
+	margin-left: .4rem;
+	vertical-align: middle;
+}
+
+/* Signature audit log */
+.at-sig-log {
+	margin-top: .75rem;
+	border-top: 1px dashed #dcdcde;
+	padding-top: .6rem;
+}
+
+.at-sig-log-toggle {
+	cursor: pointer;
+	font-size: .8rem;
+	color: #666;
+	user-select: none;
+	list-style: none;
+}
+
+.at-sig-log-toggle::marker,
+.at-sig-log-toggle::-webkit-details-marker {
+	display: none;
+}
+
+.at-sig-log-toggle::before {
+	content: '▶ ';
+	font-size: .7rem;
+}
+
+details[open] > .at-sig-log-toggle::before {
+	content: '▼ ';
+}
+
+.at-sig-log-table {
+	width: 100%;
+	margin-top: .5rem;
+	font-size: .8rem;
+	border-collapse: collapse;
+}
+
+.at-sig-log-table th,
+.at-sig-log-table td {
+	padding: .25rem .5rem;
+	text-align: left;
+	border-bottom: 1px solid #f0f0f0;
+}
+
+.at-sig-log-table th {
+	color: #666;
+	font-weight: 600;
+}
+
+/* Key Registry table */
+.at-kr-table {
+	margin-top: .75rem;
+}
+
+.at-kr-table td,
+.at-kr-table th {
+	padding: .5rem .75rem;
+	vertical-align: middle;
+}
+
+/* Dashboard manifest section */
+.at-manifest-section {
+	margin-top: 1.5rem;
+}
+
+/* Pagination */
+.at-pagination {
+	padding: 1rem 0;
+}
+
+.at-pagination .page-numbers {
+	display: inline-block;
+	padding: .3rem .65rem;
+	margin: 0 .15rem;
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+	text-decoration: none;
+	color: #1d2327;
+}
+
+.at-pagination .page-numbers.current {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+/* Post type hint on section headings */
+.at-post-type-hint a {
+	font-size: .8em;
+}
+
+/* Danger button */
+.button.at-danger {
+	color: #dc3232 !important;
+	border-color: #dc3232 !important;
+}
+
+.button.at-danger:hover {
+	background: #dc3232 !important;
+	color: #fff !important;
+}
+
+/* Verification page onion field */
+.at-vp-mono {
+	font-family: monospace;
+}
