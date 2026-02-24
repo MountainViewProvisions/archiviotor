@@ -8,6 +8,7 @@ Ephemeral signing generates a one-time keypair per post and discards the private
 
 ## Contents
 
+
 1. [What It Does](#what-it-does)
 2. [What It Does Not Do](#what-it-does-not-do)
 3. [Requirements](#requirements)
